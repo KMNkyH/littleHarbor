@@ -1,0 +1,12 @@
+{
+  "name": "little-harbor-family-checkins",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A gentle daily check-in space for families",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2"
+  }
+}

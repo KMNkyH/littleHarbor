@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: little-harbor
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/today
+    disk:
+      name: family-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DB_PATH
+        value: /var/data/family.sqlite

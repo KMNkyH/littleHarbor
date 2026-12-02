@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f6f0">
+  <title>Little Harbor — a softer landing at the end of the day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="#" aria-label="Little Harbor home"><span class="brand-mark">⌂</span><span>little harbor</span></a><div class="top-note"><span class="live-dot"></span> A little space to be together</div></header>
+    <main>
+      <section id="welcome" class="welcome">
+        <div class="hero-copy"><span class="eyebrow">YOUR DAILY FAMILY PAUSE</span><h1>A softer landing<br>at the end of the day.</h1><p class="intro">A few quiet minutes to check in, listen, and feel a little closer. No perfect answers needed.</p></div>
+        <div class="welcome-card">
+          <div class="card-top"><span class="small-icon">✳</span><span class="eyebrow">START YOUR FAMILY SPACE</span></div>
+          <h2>Make room for the little things.</h2><p class="muted">Create a shared space for today’s check-in, or join one your family already started.</p>
+          <button id="createRoom" class="button primary">Create a family space <span>→</span></button>
+          <div class="divider"><span>or join with a code</span></div>
+          <form id="joinForm" class="join-form"><label class="sr-only" for="roomCode">Family space code</label><input id="roomCode" maxlength="8" placeholder="Enter 8-character code" autocomplete="off" required><button class="button secondary">Join</button></form>
+          <p id="welcomeError" class="error" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="checkin" class="checkin hidden">
+        <div class="page-heading"><button id="backHome" class="back-link">← All spaces</button><div class="room-badge"><span class="live-dot"></span><span id="roomLabel">FAMILY SPACE</span></div></div>
+        <div class="checkin-grid">
+          <div class="left-col"><span class="eyebrow">TODAY, TOGETHER</span><h1>How are you<br>arriving today?</h1><p class="intro">Take a breath. There’s no rush to share more than feels right.</p>
+            <div class="prompt-card"><div class="prompt-icon">☼</div><div><span class="eyebrow">TODAY’S GENTLE PROMPT</span><p id="dailyPrompt" class="prompt-text">Loading today’s prompt…</p></div></div>
+            <div class="privacy-note"><span>♡</span><p>Your reflection can stay just yours. Choose whether to share it with your family.</p></div>
+          </div>
+          <div class="form-card">
+            <div class="role-tabs" role="group" aria-label="Who is checking in?"><button class="role-tab active" data-role="parent">Parent</button><button class="role-tab" data-role="child">Child</button></div>
+            <form id="checkinForm">
+              <label class="field-label" for="name">Your name or nickname</label><input id="name" maxlength="40" placeholder="What should we call you?" required>
+              <fieldset><legend class="field-label">How does it feel inside right now?</legend><div class="feelings">
+                <button type="button" class="feeling" data-feeling="Great"><span>☀️</span>Great</button><button type="button" class="feeling" data-feeling="Good"><span>🌱</span>Good</button><button type="button" class="feeling" data-feeling="Okay"><span>☁️</span>Okay</button><button type="button" class="feeling" data-feeling="Hard"><span>🌧️</span>Hard</button><button type="button" class="feeling" data-feeling="Not sure"><span>🌙</span>Not sure</button>
+              </div></fieldset>
+              <label class="field-label" for="answer">Want to say a little more? <span class="optional">optional</span></label><textarea id="answer" maxlength="1000" rows="3" placeholder="A word, a sentence, or nothing at all…"></textarea>
+              <label class="share-check"><input id="share" type="checkbox" checked><span class="checkmark"></span><span>Share this check-in with my family</span></label>
+              <button class="button primary submit-button" type="submit">Save my check-in <span>→</span></button><p id="formError" class="error" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+        <section class="family-section"><div class="section-title"><div><span class="eyebrow">A LITTLE CLOSER</span><h2>Today in our family</h2></div><span id="entryCount" class="entry-count"></span></div><div id="entries" class="entries"></div></section>
+        <div class="gentle-footer">Little Harbor is a place to connect, not a substitute for professional mental health care.</div>
+      </section>
+    </main>
+    <footer class="site-footer"><span>Made for the moments in between.</span><span>Little Harbor <span class="footer-heart">♡</span></span></footer>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body></html>
